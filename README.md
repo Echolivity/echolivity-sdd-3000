@@ -1,24 +1,54 @@
 # ECHOLIVITY SDD-3000
 
-<p align="center"><strong>A digital delay for Ableton Live 12.</strong><br>Inspired by the character and workflow of the 1982 Korg SDD-3000.</p>
+<p align="center">
+  <strong>A rack-delay mindset. Built for the Live set.</strong><br>
+  An independent Max for Live instrument inspired by the sound, signal flow and hands-on workflow of the 1982 Korg SDD-3000.
+</p>
 
-<p align="center"><a href="dist/ECHOLIVITY%20SDD-3000.amxd">Download device</a> · <a href="docs/MANUAL.md">Manual</a> · <a href="docs/INSTALL.md">Installation</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="docs/validation/RELEASE_DECISION.md">Release decision</a></p>
+<p align="center">
+  <a href="dist/ECHOLIVITY%20SDD-3000.amxd"><strong>↓ Get the device</strong></a>
+  &nbsp;·&nbsp;
+  <a href="docs/MANUAL.md">Read the manual</a>
+  &nbsp;·&nbsp;
+  <a href="audio_examples/01_classic_echo.wav">Hear the classic echo</a>
+  &nbsp;·&nbsp;
+  <a href="docs/validation/RELEASE_DECISION.md">Release status</a>
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Ableton-Live%2012-ff764d" alt="Ableton Live 12">
   <img src="https://img.shields.io/badge/Max%20for%20Live-required-cb8b4b" alt="Max for Live required">
-  <img src="https://img.shields.io/badge/status-rc8%20conditional-f0a33a" alt="Status: rc8, conditional pass">
-  <img src="https://img.shields.io/badge/license-GPL--3.0-5fc7d6" alt="License: GPL-3.0">
-  <a href="https://github.com/Echolivity/echolivity-sdd-3000/actions/workflows/tests.yml"><img src="https://github.com/Echolivity/echolivity-sdd-3000/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/RC8-conditional%20pass-f0a33a" alt="RC8 conditional pass">
+  <img src="https://img.shields.io/badge/license-GPL--3.0-5fc7d6" alt="GPL 3.0 license">
+  <a href="https://github.com/Echolivity/echolivity-sdd-3000/actions/workflows/tests.yml"><img src="https://github.com/Echolivity/echolivity-sdd-3000/actions/workflows/tests.yml/badge.svg" alt="Automated tests"></a>
 </p>
 
-<p align="center"><img src="docs/echolivity-sdd3000-concept.jpg" alt="ECHOLIVITY SDD-3000 hardware-inspired rack delay concept render" width="900"></p>
+<p align="center">
+  <img src="docs/echolivity-sdd3000-concept.jpg" alt="Hardware-inspired ECHOLIVITY SDD-3000 rack delay concept render" width="100%">
+</p>
 
-<p align="center"><em>Hardware-inspired concept render. ECHOLIVITY is software only; this is not a product photo or an image of the device's interface.</em></p>
+<p align="center"><em>A hardware-inspired concept render—not a photograph or a screenshot of the software.</em></p>
 
 > **v1.0.2-rc8 · CONDITIONAL PASS**
 >
-> This is a release candidate, **not a production-ready release**. Automated DSP and static checks pass (one known minor limitation). The owner has tested selected workflows in Live 12 Suite on Windows (rc3/rc4), and the rc6 SEND / RTN routing menus passed all seven native checks in Live 12.4.6 / Max 9. The rc7 **REVERSE** modes passed 11 of 13 Live checks (owner-reported); the Max Console check and the OFF-versus-rc6 listening check are still open. The rc8 **LFO pointers** passed all six Live checks. The DSP findings, including the HW-1 alias images, are still open, as are the remaining Live checklist items and the rc5 controls. Read the [release decision](docs/validation/RELEASE_DECISION.md) before relying on this build in a critical session.
+> This is a release candidate, **not a production-ready release**. Automated DSP and static checks pass with one known minor limitation. Selected workflows have been tested by the owner in Live 12 on Windows; rc6 SEND / RTN routing passed all seven native checks in Live 12.4.6 / Max 9, and rc8 LFO pointers passed all six Live checks. The rc7 REVERSE modes passed 11 of 13 Live checks. HW-1 alias-image findings, remaining Live checklist items and other release blockers remain open. Read the [release decision](docs/validation/RELEASE_DECISION.md) before using this build in a critical session.
+
+## At a glance
+
+| Delay engine | Character & movement | Built for performance |
+|---|---|---|
+| 0–1023 ms, tempo sync, crossfade or tape-like glide | Converter character, clock modulation, feedback filtering and bounded self-oscillation | HOLD, reverse modes, nine factory programs, Push banks and an external effects loop |
+
+**What makes it more than a delay:** the repeats are an instrument in their own right. Shape the regeneration path, modulate the memory clock, route echoes through external Live effects, and push the feedback into musical self-oscillation.
+
+## Explore the instrument
+
+- **[Listen to the examples](#listen-and-inspect)** — classic echo, dub regeneration, vibrato, random drift and more.
+- **[See the signal flow and panel](#signal-flow-and-measurements)** — diagrams and measured behaviour.
+- **[Install the device](#download-and-install)** — one .amxd file for Ableton Live 12.
+- **[Read the complete manual](docs/MANUAL.md)** — every control, routing mode and operating detail.
+
+---
 
 ## The instrument
 
