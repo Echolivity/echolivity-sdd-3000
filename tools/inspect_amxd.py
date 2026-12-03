@@ -195,8 +195,20 @@ def main():
     td = [b for b in boxes.values() if text(b) == "live.thisdevice"][0]
     trig = succ(td["id"])[0]
     pushed = {t for t, _ in out_edges.get((trig["id"], 2), [])}
+    # rc9: a bang flips a live.text toggle, so each on/off switch is pushed through an [int] cache instead: the
+    # switch feeds the cache's right inlet, outlet 2 bangs the cache, and the cache feeds what the switch feeds.
+    for c in [t for t in list(pushed) if text(boxes[t]) == "int"]:
+        for s_, so in in_edges.get((c, 1), []):
+            sw = {t for t, _ in out_edges.get((s_, 0), []) if t != c}
+            cw = {t for t, _ in out_edges.get((c, 0), [])}
+            if boxes[s_]["maxclass"] == "live.text" and sw == cw:
+                pushed.add(s_)
     missing = [vo[o]["parameter_longname"] for o in visible if o not in pushed and
                vo[o]["parameter_longname"] not in ("Write", "Program Up", "Program Down", "Loop Cal")]
+    flipped = [vo[t]["parameter_longname"] for t, _ in out_edges.get((trig["id"], 2), [])
+               if boxes[t]["maxclass"] == "live.text" and boxes[t].get("mode", 1) == 1 and t in vo]
+    if flipped:   # rc9: a bang toggles a live.text in Toggle mode, so the switch would come up inverted
+        missing = missing + [f"{n} (banged directly: flips at load)" for n in flipped]
     check("initialisation pushes every stored control value to gen~", not missing,
           f"live.thisdevice -> [{text(trig)}]: outlet 2 bangs {len(pushed)} objects; momentary buttons deliberately "
           "excluded" + (f"; missing: {missing}" if missing else ""))

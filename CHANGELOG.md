@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.2-rc9 — 2026-12-04 — on/off switches no longer flip at load
+
+### Fixed
+- **Every on/off switch came up inverted** (found in Live 12.4.6 on 2026-12-04, rc8 loaded on an empty audio track). A fresh device showed PRE and COMP off and SYNC, both INVs, HOLD and BYPASS on, so the display read `0 750` (SYNC, 1/4D) instead of `0 380`, and BYPASS was on.
+- Cause: at load (and, per the rc3 D-1 note, on every preset load and device save), `live.thisdevice` bangs every control so it re-sends its value. A knob, tab or menu re-sends on a bang, but a `live.text` in Toggle mode flips. Present since rc3.
+- Fix: the 8 switches are no longer banged. Each keeps its last output in an `[int]` that is banged instead, and the `[int]` feeds exactly what the switch feeds.
+
+### Unchanged
+- DSP (gen~ code), all 163 parameters, their box ids, the Push banks and the 120 factory-program values are identical to rc8 (`tools/check_compat.py` 6/6 PASS).
+
+### Validation (owner's machine, Live 12.4.6, run by Claude through screen control, 2026-12-04)
+- L-1: loads with a clean Max Console; display `0 380`; every switch at its default. PASS.
+- L-6 (display part): SYNC 1/8 at 120 BPM → 250; tempo 90 → 333, 140 → 214, back to 120 → 250. PASS. Echo spacing by ear not checked.
+- L-6b (display part): 1/8T → 167, 1/16T → 83, 1/32T → 42; 1/4D → 750. PASS. The rc4-Set recall part not run.
+- L-14 (reported part): Live reports 0 samples latency. PASS. The dry-path null test not run.
+
 ## 1.0.2-rc8 — 2026-11-14 — LFO pointers (owner request)
 
 ### Documentation (2026-11-24, no device change)
