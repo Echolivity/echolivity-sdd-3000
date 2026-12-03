@@ -9,7 +9,7 @@ Setup: one audio track, a short drum loop or plucked notes, TIME 400, FEEDBACK 5
 
 | # | Check | Pass criterion | Result |
 |---|---|---|---|
-| 1 | Load the test device; open it in Max and look at the Max Console | Loads, panel shows the REVERSE menu at OFF, no errors | |
+| 1 | Load the test device; open it in Max and look at the Max Console | Loads, panel shows the REVERSE menu at OFF, no errors | **PASS (2026-12-03)**: rc8 alone in a new set, console free of gen~ errors, echoes play |
 | 2 | REVERSE OFF | Sounds exactly like rc6 | |
 | 3 | REV | Every repeat is backwards (swelling attacks) | **PASS** |
 | 4 | ALT, then ALT R, FEEDBACK 6 | ALT: 1st forwards, 2nd backwards, 3rd forwards. ALT R: the opposite | **PASS** (ALT at FEEDBACK 5; ALT R) |
