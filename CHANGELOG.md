@@ -18,6 +18,9 @@
 - L-6b (display part): 1/8T → 167, 1/16T → 83, 1/32T → 42; 1/4D → 750. PASS. The rc4-Set recall part not run.
 - L-14 (reported part): Live reports 0 samples latency. PASS. The dry-path null test not run.
 - L-7b (D-2): M, TIME 500, click M → stays 500 (rc8: 380, FAIL). M → 3 → M brings back 500. Program 3 with FEEDBACK edited to 2, click 3 → stored 6.60 (by design). PASS.
+- L-11 (display part): 44.1 / 48 / 88.2 / 96 kHz → display stays 380; SYNC 1/4D at 96 kHz → 750; console clean. PASS.
+- L-4 (TIME lane): automation followed (16 ms step, back to 380). PASS. Cosmetic: the 7-segment display can show garbled digits during Arrangement playback until Live redraws the view; the DSP value is correct.
+- L-8: Set saved as a new file and reopened twice: panel (M 450 / FB 6 / PRE off / BYPASS on) and the edited program 1 (600 / FB 6) restored. PASS.
 - L-7a (D-1): M, TIME 500, FEEDBACK 6, PRE off, BYPASS on → save `.adv` → TIME 200, FEEDBACK 2, PRE on, BYPASS off → hot-swap the `.adv` onto the same device → TIME 500, FEEDBACK 6, PRE off, BYPASS on. PASS (also confirms switches do not flip on preset load). Console clean throughout.
 
 ## 1.0.2-rc8 — 2026-11-14 — LFO pointers (owner request)
