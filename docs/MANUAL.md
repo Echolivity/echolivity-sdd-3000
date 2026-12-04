@@ -186,6 +186,7 @@ Notes:
 - Moving a control after recalling a program lights the **dot** next to the program digit. The edit lasts until you change program.
 - **WRITE** stores the current panel into slot **TO**. TO follows the selected program, so WRITE on a recalled program overwrites it. **M** is the manual (live panel) slot. (Until rc5 this was printed under WRITE; that space now holds the SEND/RTN routing menus.)
 - The M panel is remembered when you leave it and restored when you return.
+- Clicking the program that is already selected: on **M** nothing happens (your panel stays). On **1–9** the stored program is recalled again, which undoes unsaved edits, as on the hardware. (rc9)
 - All programs are saved with your Live Set and in Live device presets (.adv). To restore the factory bank, load a fresh instance of the device.
 
 ### Factory programs

@@ -83,7 +83,7 @@ Inspection of `dist/ECHOLIVITY SDD-3000.amxd`; nothing was executed in Max or Li
 
 | Check | Status | Detail |
 |---|---|---|
-| container | PASS (static) | ampf/aaaa, meta, ptch length 575477 = file size - 32, NUL-terminated, JSON parses, amxdtype audio effect |
+| container | PASS (static) | ampf/aaaa, meta, ptch length 577369 = file size - 32, NUL-terminated, JSON parses, amxdtype audio effect |
 | gen~ code == src/gen/echolivity_core.genexpr | PASS (static) | 49149 chars, sha256 bd63b587df93cbb8... |
 | GenExpr subset rules (tools/gen2c.py) | PASS (static) | gen2c: 40 params, 148 histories, 409 locals, 8 outs -> /tmp/echolivity_check.c -- gen~ compilation itself NOT VERIFIED |
 | parameter count | PASS (static) | 163 parameters: 43 automatable + 120 stored-only (program memory) |
@@ -102,7 +102,7 @@ Inspection of `dist/ECHOLIVITY SDD-3000.amxd`; nothing was executed in Max or Li
 | D-1: program logic closed during the start-up sequence; Program recalled first | PASS (static) | [t b b b b b] outlet 3 -> '0' -> [gate 1] (before outlet 2 re-outputs Program), outlet 0 -> '1'; Program parameter_order 0, other 162 parameters order 1 -- Live behaviour NOT VERIFIED |
 | UI-1: backing panels in the background layer, LEDs/segments in front | PASS (static) | 20 static panels background 1; 43 driven panels foreground -- confirmed visually in Live 12 by the owner |
 | presentation layout | PASS (static) | 47 controls inside 169 px, no overlapping controls; 13 LFO pointers click-through and inside their own knob |
-| distributed .amxd == fresh build from source | PASS (static) | sha256 9b89a10fd87b127026c5b8dcf61414fc46550ab5f08c3838dd9dd5d234cace7e |
+| distributed .amxd == fresh build from source | PASS (static) | sha256 ba414415b7d1bdb05c2d831d66c095ddf5c7be83a0b88b851d22bdbe6b10cfa4 |
 
 ## 3. Runtime integration in Ableton Live — PARTIAL (owner-tested)
 
@@ -180,7 +180,7 @@ See `docs/OUTSTANDING_ISSUES.md`.
 |---|---|---|
 | no temporary or build files in the release tree | PASS | 227 files scanned; stray: none; local-only dirs excluded from the release: ['.git'] |
 | clean checkout prepared | PASS | 227 files copied to an empty directory, no build/ directory |
-| clean rebuild reproduces the shipped artefacts | PASS | src/gen/echolivity_core.genexpr: bd63b587df93cbb8...; src/max/ECHOLIVITY_SDD-3000.maxpat: 31c36731a8d7da7d...; dist/ECHOLIVITY SDD-3000.amxd: 9b89a10fd87b1270...; docs/ui_preview.png: 32f382bf9ca37367... |
+| clean rebuild reproduces the shipped artefacts | PASS | src/gen/echolivity_core.genexpr: bd63b587df93cbb8...; src/max/ECHOLIVITY_SDD-3000.maxpat: c8e06fdf746a97a7...; dist/ECHOLIVITY SDD-3000.amxd: ba414415b7d1bdb0...; docs/ui_preview.png: 32f382bf9ca37367... |
 | deterministic build (two consecutive builds identical) | PASS | 4 artefacts compared |
 | engine tests pass from the clean checkout | PASS | exit 0; 56/57 PASS, 1 known-limitation FAIL; results identical to the release tree: True |
 | static device checks pass from the clean checkout | PASS | 20/20 |

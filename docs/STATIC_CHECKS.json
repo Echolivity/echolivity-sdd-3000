@@ -2,7 +2,7 @@
  {
   "check": "container",
   "pass": true,
-  "detail": "ampf/aaaa, meta, ptch length 575477 = file size - 32, NUL-terminated, JSON parses, amxdtype audio effect"
+  "detail": "ampf/aaaa, meta, ptch length 577369 = file size - 32, NUL-terminated, JSON parses, amxdtype audio effect"
  },
  {
   "check": "gen~ code == src/gen/echolivity_core.genexpr",
@@ -97,6 +97,6 @@
  {
   "check": "distributed .amxd == fresh build from source",
   "pass": true,
-  "detail": "sha256 9b89a10fd87b127026c5b8dcf61414fc46550ab5f08c3838dd9dd5d234cace7e"
+  "detail": "sha256 ba414415b7d1bdb05c2d831d66c095ddf5c7be83a0b88b851d22bdbe6b10cfa4"
  }
 ]

@@ -696,8 +696,22 @@ def build():
     P.link(sel_leave, 0, m_slot0, 0)
     P.link(m_slot0, 0, s_write, 0)
     # (b) recall the selected slot (0 = manual snapshot)
+    # rc9 (D-2, reproduced in Live 12.4.6 on 2026-12-04): clicking M while already in M recalled the manual snapshot,
+    # which is only taken when leaving M, so the panel jumped back to stale values (TIME 500 -> 380). Re-selecting M
+    # now recalls nothing. Re-selecting a stored program 1-9 still recalls it (reverts unsaved edits, as a hardware
+    # program button does). [t i i]: right outlet first decides (old program still in the expr's right inlet).
     s_recall = P.obj("s ---recall", 1, 0)
-    P.link(t_l, 1, s_recall, 0)
+    t_r = P.obj("t i i", 1, 2)
+    P.link(t_l, 1, t_r, 0)
+    ex_stay = P.obj("expr ($i1 == 0) && ($i2 == 0)", 2, 1)
+    P.link(t_p, 0, ex_stay, 1)
+    P.link(t_r, 1, ex_stay, 0)
+    not_stay = P.obj("== 0", 2, 1)
+    P.link(ex_stay, 0, not_stay, 0)
+    g_rec = P.obj("gate 1", 2, 1)
+    P.link(not_stay, 0, g_rec, 0)
+    P.link(t_r, 0, g_rec, 1)
+    P.link(g_rec, 0, s_recall, 0)
     # (c) clear the edit flag; TO follows a stored program
     s_editclr = P.obj("s ---editclr", 1, 0)
     t_c = P.obj("t i b", 1, 2)

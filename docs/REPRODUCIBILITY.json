@@ -12,7 +12,7 @@
  {
   "check": "clean rebuild reproduces the shipped artefacts",
   "pass": true,
-  "detail": "src/gen/echolivity_core.genexpr: bd63b587df93cbb8...; src/max/ECHOLIVITY_SDD-3000.maxpat: 31c36731a8d7da7d...; dist/ECHOLIVITY SDD-3000.amxd: 9b89a10fd87b1270...; docs/ui_preview.png: 32f382bf9ca37367..."
+  "detail": "src/gen/echolivity_core.genexpr: bd63b587df93cbb8...; src/max/ECHOLIVITY_SDD-3000.maxpat: c8e06fdf746a97a7...; dist/ECHOLIVITY SDD-3000.amxd: ba414415b7d1bdb0...; docs/ui_preview.png: 32f382bf9ca37367..."
  },
  {
   "check": "deterministic build (two consecutive builds identical)",
