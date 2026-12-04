@@ -696,8 +696,22 @@ def build():
     P.link(sel_leave, 0, m_slot0, 0)
     P.link(m_slot0, 0, s_write, 0)
     # (b) recall the selected slot (0 = manual snapshot)
+    # rc9 (D-2, reproduced in Live 12.4.6 on 2026-12-04): clicking M while already in M recalled the manual snapshot,
+    # which is only taken when leaving M, so the panel jumped back to stale values (TIME 500 -> 380). Re-selecting M
+    # now recalls nothing. Re-selecting a stored program 1-9 still recalls it (reverts unsaved edits, as a hardware
+    # program button does). [t i i]: right outlet first decides (old program still in the expr's right inlet).
     s_recall = P.obj("s ---recall", 1, 0)
-    P.link(t_l, 1, s_recall, 0)
+    t_r = P.obj("t i i", 1, 2)
+    P.link(t_l, 1, t_r, 0)
+    ex_stay = P.obj("expr ($i1 == 0) && ($i2 == 0)", 2, 1)
+    P.link(t_p, 0, ex_stay, 1)
+    P.link(t_r, 1, ex_stay, 0)
+    not_stay = P.obj("== 0", 2, 1)
+    P.link(ex_stay, 0, not_stay, 0)
+    g_rec = P.obj("gate 1", 2, 1)
+    P.link(not_stay, 0, g_rec, 0)
+    P.link(t_r, 0, g_rec, 1)
+    P.link(g_rec, 0, s_recall, 0)
     # (c) clear the edit flag; TO follows a stored program
     s_editclr = P.obj("s ---editclr", 1, 0)
     t_c = P.obj("t i b", 1, 2)
@@ -765,7 +779,18 @@ def build():
     # program logic before outlet 2 re-outputs Program, so a re-run of this sequence never
     # recalls a program slot over the restored panel; outlet 0 re-opens it.
     P.link(m_close, 0, g_logic, 0)
+    # v1.0.2-rc9: a bang makes a live.text in Toggle mode FLIP (found in Live 12.4.6, 2026-12-04: a fresh rc8 loaded
+    # with PRE/COMP off and SYNC, both INVs, HOLD and BYPASS on; the same happened on every preset load or device
+    # save). On/off switches are therefore not banged: each keeps its last output in an [int] that is banged instead,
+    # and the [int] feeds exactly what the switch feeds (links copied once the patch is complete, below).
+    toggle_cache = {}
     for key, (oid, c) in ctrl_ids.items():
+        if c["kind"] == "text":
+            cache = P.obj("int", 2, 1, ["int"])
+            P.link(oid, 0, cache, 1)
+            P.link(t_init, 2, cache, 0)
+            toggle_cache[oid] = cache
+            continue
         P.link(t_init, 2, oid, 0)
     P.link(t_init, 2, prog, 0)
     P.link(t_init, 2, to, 0)
@@ -859,6 +884,9 @@ def build():
     params = dict(P.params)
     params["parameterbanks"] = banks
     params["inherited_shortname"] = 1
+    for oid, cache in toggle_cache.items():
+        for l in [l for l in P.lines if l["patchline"]["source"] == [oid, 0] and l["patchline"]["destination"][0] != cache]:
+            P.link(cache, 0, l["patchline"]["destination"][0], l["patchline"]["destination"][1])
     patcher = {"patcher": {
         "fileversion": 1, "appversion": APPVERSION, "classnamespace": "box",
         "rect": [60.0, 80.0, 1600.0, 900.0], "openrect": [0.0, 0.0, 0.0, float(DEVICE_H)],

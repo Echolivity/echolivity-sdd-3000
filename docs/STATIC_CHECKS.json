@@ -2,7 +2,7 @@
  {
   "check": "container",
   "pass": true,
-  "detail": "ampf/aaaa, meta, ptch length 570630 = file size - 32, NUL-terminated, JSON parses, amxdtype audio effect"
+  "detail": "ampf/aaaa, meta, ptch length 577369 = file size - 32, NUL-terminated, JSON parses, amxdtype audio effect"
  },
  {
   "check": "gen~ code == src/gen/echolivity_core.genexpr",
@@ -72,7 +72,7 @@
  {
   "check": "initialisation pushes every stored control value to gen~",
   "pass": true,
-  "detail": "live.thisdevice -> [t b b b b b]: outlet 2 bangs 39 objects; momentary buttons deliberately excluded"
+  "detail": "live.thisdevice -> [t b b b b b]: outlet 2 bangs 47 objects; momentary buttons deliberately excluded"
  },
  {
   "check": "LFO Mod mapping: Modulation Mode Additive on all continuous dials only",
@@ -97,6 +97,6 @@
  {
   "check": "distributed .amxd == fresh build from source",
   "pass": true,
-  "detail": "sha256 0530c728bcdfd46720792ca9976dd62627f360ccc353da674aaf85f2b48d8830"
+  "detail": "sha256 ba414415b7d1bdb05c2d831d66c095ddf5c7be83a0b88b851d22bdbe6b10cfa4"
  }
 ]

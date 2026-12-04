@@ -1,4 +1,4 @@
-# ECHOLIVITY SDD-3000 v1.0.2-rc8 — Test and validation report
+# ECHOLIVITY SDD-3000 v1.0.2-rc9 — Test and validation report
 
 Status vocabulary: **PASS** = verified by an automated test or check. **FAIL** = the check fails (all current FAILs are known limitations of the unchanged v1.0 DSP, documented below). **NOT VERIFIED** = needs Max/Ableton Live, which is not available in the build environment. Static inspection is reported as *PASS (static)* and is never presented as runtime validation. Live results are the owner's, as recorded in `docs/validation/LIVE_INTEGRATION_REPORT.md`. Release-candidate status: the DSP acceptance criteria are met; Ableton Live validation is PARTIAL (`docs/LIVE_VALIDATION_CHECKLIST.md`).
 
@@ -8,7 +8,7 @@ Status vocabulary: **PASS** = verified by an automated test or check. **FAIL** =
 |---|---|
 | Engine tests (C build of the exact gen~ code) | 56 PASS, 1 FAIL (known limitation), 0 unexpected FAIL — 57 total |
 | Static device checks (`tools/inspect_amxd.py`) | 20/20 PASS (static) |
-| Reproducibility (`tools/verify_release.py`) | 7/7 PASS |
+| Reproducibility (`tools/verify_release.py`) | 6/6 PASS |
 | Runtime behaviour inside Ableton Live / Max | owner-tested: 4 PASS, 3 partial, 8 not run (section 3) |
 | Release decision | CONDITIONAL PASS, not production-ready (`docs/validation/RELEASE_DECISION.md`) |
 | Hardware-reference suite (vs 1982 documentation; not hardware) | 28 consistent, 5 inconsistent, 8 reported, 1 not comparable (section 10) |
@@ -83,7 +83,7 @@ Inspection of `dist/ECHOLIVITY SDD-3000.amxd`; nothing was executed in Max or Li
 
 | Check | Status | Detail |
 |---|---|---|
-| container | PASS (static) | ampf/aaaa, meta, ptch length 570630 = file size - 32, NUL-terminated, JSON parses, amxdtype audio effect |
+| container | PASS (static) | ampf/aaaa, meta, ptch length 577369 = file size - 32, NUL-terminated, JSON parses, amxdtype audio effect |
 | gen~ code == src/gen/echolivity_core.genexpr | PASS (static) | 49149 chars, sha256 bd63b587df93cbb8... |
 | GenExpr subset rules (tools/gen2c.py) | PASS (static) | gen2c: 40 params, 148 histories, 409 locals, 8 outs -> /tmp/echolivity_check.c -- gen~ compilation itself NOT VERIFIED |
 | parameter count | PASS (static) | 163 parameters: 43 automatable + 120 stored-only (program memory) |
@@ -97,12 +97,12 @@ Inspection of `dist/ECHOLIVITY SDD-3000.amxd`; nothing was executed in Max or Li
 | audio routing incl. EXT loop (rc4) | PASS (static) | plugin~ 1 2 3 4 -> gen~ in1-4 (3/4 = EXT return); gen~ out1/2 -> plugout~ 1/2, out6/7 -> plugout~ 3/4 (EXT send) -- Live routing NOT VERIFIED |
 | program memory: 10 slots x 12 fields, factory values, write & recall wiring | PASS (static) | 120 stored-only slots match presets/factory_programs.json; every slot is written by its gate outlet and recalls into its control |
 | send/receive pairs | PASS (static) | ['---edit', '---editclr', '---recall', '---ropen', '---wbang', '---write', '---wslot'] |
-| initialisation pushes every stored control value to gen~ | PASS (static) | live.thisdevice -> [t b b b b b]: outlet 2 bangs 39 objects; momentary buttons deliberately excluded |
+| initialisation pushes every stored control value to gen~ | PASS (static) | live.thisdevice -> [t b b b b b]: outlet 2 bangs 47 objects; momentary buttons deliberately excluded |
 | LFO Mod mapping: Modulation Mode Additive on all continuous dials only | PASS (static) | 14 continuous controls (13 dials + RETURN) with parameter_modmode 3; enum/stored-only: none -- Live behaviour NOT VERIFIED |
 | D-1: program logic closed during the start-up sequence; Program recalled first | PASS (static) | [t b b b b b] outlet 3 -> '0' -> [gate 1] (before outlet 2 re-outputs Program), outlet 0 -> '1'; Program parameter_order 0, other 162 parameters order 1 -- Live behaviour NOT VERIFIED |
 | UI-1: backing panels in the background layer, LEDs/segments in front | PASS (static) | 20 static panels background 1; 43 driven panels foreground -- confirmed visually in Live 12 by the owner |
 | presentation layout | PASS (static) | 47 controls inside 169 px, no overlapping controls; 13 LFO pointers click-through and inside their own knob |
-| distributed .amxd == fresh build from source | PASS (static) | sha256 0530c728bcdfd46720792ca9976dd62627f360ccc353da674aaf85f2b48d8830 |
+| distributed .amxd == fresh build from source | PASS (static) | sha256 ba414415b7d1bdb05c2d831d66c095ddf5c7be83a0b88b851d22bdbe6b10cfa4 |
 
 ## 3. Runtime integration in Ableton Live — PARTIAL (owner-tested)
 
@@ -178,13 +178,12 @@ See `docs/OUTSTANDING_ISSUES.md`.
 
 | Check | Status | Detail |
 |---|---|---|
-| no temporary or build files in the release tree | PASS | 220 files scanned; stray: none; local-only dirs excluded from the release: ['.git', 'build'] |
-| clean checkout prepared | PASS | 220 files copied to an empty directory, no build/ directory |
-| clean rebuild reproduces the shipped artefacts | PASS | src/gen/echolivity_core.genexpr: bd63b587df93cbb8...; src/max/ECHOLIVITY_SDD-3000.maxpat: b0d4da6503dcc349...; dist/ECHOLIVITY SDD-3000.amxd: 0530c728bcdfd467...; docs/ui_preview.png: 32f382bf9ca37367... |
+| no temporary or build files in the release tree | PASS | 227 files scanned; stray: none; local-only dirs excluded from the release: ['.git'] |
+| clean checkout prepared | PASS | 227 files copied to an empty directory, no build/ directory |
+| clean rebuild reproduces the shipped artefacts | PASS | src/gen/echolivity_core.genexpr: bd63b587df93cbb8...; src/max/ECHOLIVITY_SDD-3000.maxpat: c8e06fdf746a97a7...; dist/ECHOLIVITY SDD-3000.amxd: ba414415b7d1bdb0...; docs/ui_preview.png: 32f382bf9ca37367... |
 | deterministic build (two consecutive builds identical) | PASS | 4 artefacts compared |
 | engine tests pass from the clean checkout | PASS | exit 0; 56/57 PASS, 1 known-limitation FAIL; results identical to the release tree: True |
 | static device checks pass from the clean checkout | PASS | 20/20 |
-| audio examples re-render identically from the current DSP | PASS | 27 WAV files (1 dry source + 26 renders) |
 
 Checksums of every shipped file: `SHA256SUMS.txt`.
 
