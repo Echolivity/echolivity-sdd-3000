@@ -1,4 +1,4 @@
-# Release decision — ECHOLIVITY SDD-3000 v1.0.2-rc8
+# Release decision — ECHOLIVITY SDD-3000 v1.0.2-rc9
 
 ## Decision: CONDITIONAL PASS — **not ready for v1.0.2 production release**
 
@@ -7,9 +7,15 @@ No critical defect has been **reproduced**. Ableton Live validation is **partial
 - The rc6 SEND / RTN routing menus passed all **7** native checks in Live 12.4.6 / Max 9 (`RC6_SEND_RTN_LIVE_TEST.md`).
 - The rc7 REVERSE modes passed 11 of 13 Live checks (Live 12.4.6, 2026-11-14, owner-reported). Checks 1 and 2 are not run.
 - The rc8 LFO pointers passed all 6 Live checks (`LFO_POINTER_LIVE_TEST.md`).
+- rc9 (2026-12-04, Live 12.4.6) fixed two defects found in Live: every on/off switch came up inverted at load, and re-clicking M discarded edits (D-2). On rc9 these checks passed:
+  - in full: L-1, L-7a, L-7b and L-8;
+  - display only: L-6, L-6b and L-11;
+  - in part: L-4 (Delay Time lane only) and L-14 (reported latency only).
+  
+  L-12 was only partly observed. Details are in `CHANGELOG.md` and `docs/LIVE_VALIDATION_CHECKLIST.md`.
 - Every other checklist item is still **not run**.
 
-One **likely high-severity** defect (D-1, `.adv` hot-load) is predicted from the shipped wiring and Cycling '74's documentation and must be confirmed or refuted in Live.
+D-1 (`.adv` hot-load), predicted as likely high-severity from the shipped wiring, was **not reproduced**: on rc9, L-7a restored the saved values.
 
 The rc6 result covers **routing only**. It is not evidence about sound quality. rc7 adds REVERSE but leaves the forward signal path bit-identical to rc6, so HW-1 (alias images) and HW-2/HW-3 are exactly as open as before.
 
@@ -17,28 +23,32 @@ The rc6 result covers **routing only**. It is not evidence about sound quality. 
 
 **Production release requires all of:**
 1. `docs/LIVE_VALIDATION_CHECKLIST.md` executed in Live 12 (L-1 … L-15) with results recorded in `LIVE_INTEGRATION_REPORT.md`.
-2. **L-7a (D-1)** passes: the fix is applied in rc3, so the hot-loaded `.adv` must restore TIME 500 / FEEDBACK 6. If it still shows 380 / 3, the decision becomes **FAIL** for preset functionality.
+2. **L-7a (D-1)** passes: the fix is applied in rc3, so the hot-loaded `.adv` must restore TIME 500 / FEEDBACK 6. If it still shows 380 / 3, the decision becomes **FAIL** for preset functionality. *rc9: PASS (2026-12-04).*
 3. **L-5d (CAL / LOOP COMP)**, **L-6b (triplets)** and the UI-2 console check pass in rc5 or later. (L-5b and L-5c passed in rc4.)
-4. **L-7b (D-2)** run and dispositioned the same way.
+4. **L-7b (D-2)** run and dispositioned the same way. *rc9: D-2 reproduced on rc8, fixed in rc9, PASS (2026-12-04).*
 5. Decide on D-3: defer to v1.0.3 (recommended) or fix now (changes start-up output only).
 6. **REVERSE** native checks (`REVERSE_LIVE_TEST.md`) pass.
 7. A recorded decision on **HW-1** (see "Hardware-reference validation" below), backed by a listening review.
 
-## Release-blocker status (rc8)
+## Release-blocker status (rc9)
 
 | Item | Status | Evidence that closes it |
 |---|---|---|
+| rc9 switch flip at load, D-2 | **PASS** (Live 12.4.6, 2026-12-04): fresh device shows every switch at its default (L-1); re-clicking M keeps edits (L-7b) | Closed |
 | rc8 LFO pointers | **PASS** (6/6, Live 12.4.6) | Closed: `LFO_POINTER_LIVE_TEST.md` |
 | rc7 REVERSE (OFF / REV / ALT / ALT R) | **Partial:** checks 3–13 PASS in Live 12.4.6 (owner-reported; CPU values not recorded). Not run: 1 (Max Console with the device open in Max), 2 (OFF identical to rc6 by ear). Offline: OFF bit-identical to rc6 | Checks 1 and 2 recorded |
 | rc6 SEND / RTN routing menus | **PASS** (7/7, Live 12.4.6 / Max 9, device at `c03aabb`) | Closed: `RC6_SEND_RTN_LIVE_TEST.md` |
 | L-1 load, L-2, L-7, L-9, L-15, L-5b, L-5c, L-13 (no dropouts) | **PASS** on rc4 (owner, Windows) | Closed for rc4. rc6 changed the panel (new menus), so L-15 is worth a re-look on rc6 |
 | UI-2 console flood (fixed in rc5) | **Not formally confirmed.** rc6 test 1 reported a clean Max for Live console on load | Run the L-1 console check on rc6 with the device open in Max, and record it |
-| L-7a (D-1 `.adv` hot-load) | **Open, not run** | L-7a result in `LIVE_INTEGRATION_REPORT.md` |
-| L-7b (D-2 program re-select) | **Open, not run** | L-7b result and disposition |
+| L-7a (D-1 `.adv` hot-load) | **PASS rc9** (2026-12-04): hot-loaded `.adv` restored TIME 500 / FB 6 / PRE off / BYPASS on. Program-3 variant: open | Program-3 variant |
+| L-7b (D-2 program re-select) | **PASS rc9** (2026-12-04): M stays 500 (rc8 failed: 380). In program 3, re-clicking reverts unsaved edits, by design | Closed |
 | D-3 (first 25 ms after creation) | **Open, decision pending** | Owner decision: defer to v1.0.3 or fix |
-| L-5d CAL / LOOP COMP, L-6b triplets | **Open, not run in Live** (simulation only) | L-5d and L-6b results |
-| L-3, L-4, L-5, L-6, L-8, L-10, L-11, L-12, L-14; L-13 CPU % | **Open, not run** | Checklist results. rc6 test 5 covered routing persistence only, not the full L-8 Set reopen |
-| HW-1 alias images | **Open, not fixed in rc6 / rc7 / rc8** | A fix merged after its own audit, native test and listening review; or a recorded decision to ship with it documented |
+| L-5d CAL / LOOP COMP, L-6b triplets | L-5d: **open, not run in Live** (simulation only). L-6b: display part **PASS rc9** (1/8T 167, 1/16T 83, 1/32T 42 ms); echo spacing by ear and rc4-Set recall open | L-5d result; L-6b by ear |
+| L-8 Set save / reopen | **PASS rc9** (2026-12-04): panel and edited program 1 restored after reopening twice | Closed (ramps at load by ear: open) |
+| L-4, L-6, L-11, L-14 | **Partial PASS rc9:** L-4 Delay Time lane; L-6 and L-11 display parts; L-14 reported latency 0 | Other L-4 lanes and recorded moves; L-6 by ear; L-11 noise burst by ear; L-14 dry-path null test |
+| L-12 invalid input | **Partial rc9:** no latch after a NaN/inf source stops; "valid audio returns" not confirmed | L-12 completed |
+| L-3, L-5, L-10; L-13 CPU % | **Open, not run** | Checklist results |
+| HW-1 alias images | **Open, not fixed in rc6 / rc7 / rc8 / rc9** | A fix merged after its own audit, native test and listening review; or a recorded decision to ship with it documented |
 | HW-2, HW-3 | **Open, minor** | Disposition (fix or document) |
 | Reproducibility | **PASS 7/7** (2026-11-24, rc8 tree). `experiments/hw1/bench_hw1.c` is hand-written benchmark source, now allowed like `tests/bench_engine.c` | Closed |
 
@@ -53,6 +63,7 @@ The rc6 result covers **routing only**. It is not evidence about sound quality. 
 | EXT regeneration loop (C build, simulated routing) | INT bit-identical to rc3; EXT −3.01 dB/pass at RETURN 5 (= FEEDBACK 5); bounded; NaN-safe; click-free switching |
 | **Live 12 Suite, Windows (owner)** | device loads, Max Console clean; UI-1 (blank panel) found and fixed, panel now displays |
 | **Live 12.4.6 / Max 9 (owner), rc6** | SEND / RTN routing menus 7/7 PASS (`RC6_SEND_RTN_LIVE_TEST.md`) |
+| **Live 12.4.6 / Max 9, rc9** (2026-12-04, run by Claude on the owner's machine) | switch-flip and D-2 fixes confirmed; L-1, L-7a, L-7b, L-8 PASS; L-4, L-6, L-6b, L-11, L-14 partial PASS; L-12 partial (`CHANGELOG.md` rc9) |
 | Parameter / preset compatibility vs v1.0.1 (static) | 158/158 definitions identical; factory programs unchanged since v1.0 |
 | CPU (C build) | flat across block sizes, automation and HOLD + FB 10; same as v1.0.1 |
 | Latency | PDC 0 declared; direct path 0 samples (C build) |
