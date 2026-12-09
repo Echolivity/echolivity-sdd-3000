@@ -18,7 +18,7 @@ An independent Max for Live instrument inspired by the sound, signal flow and ha
 
 <img src="https://img.shields.io/badge/ABLETON-LIVE%2012-ff764d" alt="Ableton Live 12">
 <img src="https://img.shields.io/badge/MAX%20FOR%20LIVE-REQUIRED-cb8b4b" alt="Max for Live required">
-<img src="https://img.shields.io/badge/RELEASE-rc8%20conditional-f0a33a" alt="Release candidate 8 conditional pass">
+<img src="https://img.shields.io/badge/RELEASE-rc9%20conditional-f0a33a" alt="Release candidate 9 conditional pass">
 <img src="https://img.shields.io/badge/LICENSE-GPL--3.0-5fc7d6" alt="GPL 3.0">
 <a href="https://github.com/Echolivity/echolivity-sdd-3000/actions/workflows/tests.yml"><img src="https://github.com/Echolivity/echolivity-sdd-3000/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
 
@@ -26,7 +26,7 @@ An independent Max for Live instrument inspired by the sound, signal flow and ha
 
 ---
 
-> **Release status — v1.0.2-rc8 · Conditional pass**
+> **Release status — v1.0.2-rc9 · Conditional pass**
 >
 > This is a release candidate, **not a production-ready release**. Automated DSP and static checks pass with one documented limitation. Selected workflows have been tested by the owner in Live 12.4.6 / Max 9; other host checks and release blockers remain open. Read the [release decision](docs/validation/RELEASE_DECISION.md) before using it in a critical session.
 
@@ -111,12 +111,17 @@ Short examples rendered from the project:
 
 **Requirements:** Ableton Live 12 and Max for Live.
 
-## Current build: rc8
+## Current build: rc9
 
-The current release candidate adds **LFO pointers**: a blue pointer on each of the 13 knobs follows the value actually applied when a Live LFO is used in Mod mode. The knob retains its own setting; the pointer is a display aid. Owner-tested: **6/6 checks passed** in Live 12.4.6.
+The current release candidate fixes two defects found in Live: every on/off switch came up inverted when the device loaded (since rc3), and clicking **M** while already in M threw away panel edits (D-2). The sound, all 163 parameters and the 120 factory programs are unchanged from rc8. Checked in Live 12.4.6 on 4 Dec 2026 with these results:
+
+- **Passed:** L-1 (clean load), L-7a (`.adv` hot-load, D-1), L-7b (D-2) and L-8 (Set save and reopen).
+- **Passed, display only:** L-6 and L-6b (tempo sync and triplets), and L-11 (sample-rate change).
+- **Passed in part:** L-4 (Delay Time automation lane only) and L-14 (Live reports 0 samples latency).
 
 Recent milestones:
 
+- **rc9 — switches and D-2:** on/off switches no longer flip at load; re-clicking M keeps edits. The Live checks above passed.
 - **rc8 — LFO pointers:** 6/6 owner checks passed in Live 12.4.6.
 - **rc7 — REVERSE:** REV, ALT and ALT R modes; 11 of 13 owner checks passed, with two checks still open.
 - **rc6 — SEND / RTN menus:** 7/7 native routing checks passed in Live 12.4.6 / Max 9.
